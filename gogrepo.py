@@ -217,14 +217,14 @@ class ConditionalWriter(object):
 
             file_changed = not os.path.exists(self._filename)
             if not file_changed:
-                with codecs.open(self._filename, 'r', 'utf-8') as orig:
+                with open(self._filename, 'r', encoding='utf-8') as orig:
                     for (new_chunk, old_chunk) in zip_longest(tmp, orig):
                         if new_chunk != old_chunk:
                             file_changed = True
                             break
 
             if file_changed:
-                with codecs.open(self._filename, 'w', 'utf-8') as overwrite:
+                with open(self._filename, 'w', encoding='utf-8') as overwrite:
                     tmp.seek(0)
                     shutil.copyfileobj(tmp, overwrite)
 
@@ -254,7 +254,7 @@ def load_cookies():
 def load_manifest(filepath=MANIFEST_FILENAME):
     info('loading local manifest...')
     try:
-        with codecs.open(MANIFEST_FILENAME, 'rU', 'utf-8') as r:
+        with open(MANIFEST_FILENAME, 'r', encoding='utf-8') as r:
             ad = r.read().replace('{', 'AttrDict(**{').replace('}', '})')
         return eval(ad)
     except IOError:
@@ -263,7 +263,7 @@ def load_manifest(filepath=MANIFEST_FILENAME):
 
 def save_manifest(items):
     info('saving manifest...')
-    with codecs.open(MANIFEST_FILENAME, 'w', 'utf-8') as w:
+    with open(MANIFEST_FILENAME, 'w', encoding='utf-8') as w:
         print('# {} games'.format(len(items)), file=w)
         pprint.pprint(items, width=123, stream=w)
 
